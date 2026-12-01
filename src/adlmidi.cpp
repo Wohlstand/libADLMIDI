@@ -1023,7 +1023,7 @@ ADLMIDI_EXPORT int adl_switchSerialHW(struct ADL_MIDIPlayer *device,
     return -1;
 }
 
-int adl_switchDOSHW(int chipType, ADL_UInt16 baseAddress)
+ADLMIDI_EXPORT int adl_switchDOSHW(int chipType, ADL_UInt16 baseAddress)
 {
 #ifdef ENABLE_HW_OPL_DOS
     if(baseAddress > 0)
