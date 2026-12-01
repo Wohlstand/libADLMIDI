@@ -352,8 +352,11 @@ void BW_MidiSequencer::handleEvent(size_t track, const BW_MidiSequencer::MidiEve
         return;
 
     case MidiEvent::T_NOTETOUCH: // Note touch
-        m_interface->rt_noteAfterTouch(m_interface->rtUserData, static_cast<uint8_t>(midCh), evt.data_loc[0], evt.data_loc[1]);
-        tk.state.reserve_note_att[evt.data_loc[0]] = evt.data_loc[1];
+        if(evt.data_loc[0] <= 127)
+        {
+            m_interface->rt_noteAfterTouch(m_interface->rtUserData, static_cast<uint8_t>(midCh), evt.data_loc[0], evt.data_loc[1]);
+            tk.state.reserve_note_att[evt.data_loc[0]] = evt.data_loc[1];
+        }
         return;
 
     case MidiEvent::T_CTRLCHANGE: // Controller change
