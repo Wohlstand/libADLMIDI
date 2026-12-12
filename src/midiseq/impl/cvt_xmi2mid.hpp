@@ -131,10 +131,21 @@ static int xmi2mid_ParseXMI(struct xmi2mid_xmi_ctx *ctx);
 static int xmi2mid_ExtractTracks(struct xmi2mid_xmi_ctx *ctx, int32_t dstTrackNumber);
 static uint32_t xmi2mid_ExtractTracksFromXmi(struct xmi2mid_xmi_ctx *ctx);
 
+#define XMI2MIDI_CHOP_END(read_len) \
+    if(ctx->src_ptr + read_len > ctx->src_end) \
+        read_len = ctx->src_end - ctx->src_ptr
+
+#define XMI2MIDI_RETURN_AT_END(read_len, ret) \
+    if(ctx->src_ptr + read_len > ctx->src_end) \
+        return ret
+
 static uint32_t xmi2mid_read1(struct xmi2mid_xmi_ctx *ctx)
 {
     uint8_t b0;
     assert(ctx->src_ptr + 1 < ctx->src_end);
+
+    XMI2MIDI_RETURN_AT_END(1, 0);
+
     b0 = *ctx->src_ptr++;
     return (b0);
 }
@@ -143,6 +154,9 @@ static uint32_t xmi2mid_read2(struct xmi2mid_xmi_ctx *ctx)
 {
     uint8_t b0, b1;
     assert(ctx->src_ptr + 2 < ctx->src_end);
+
+    XMI2MIDI_RETURN_AT_END(2, 0);
+
     b0 = *ctx->src_ptr++;
     b1 = *ctx->src_ptr++;
     return (b0 + ((uint32_t)b1 << 8));
@@ -152,6 +166,9 @@ static uint32_t xmi2mid_read4(struct xmi2mid_xmi_ctx *ctx)
 {
     uint8_t b0, b1, b2, b3;
     assert(ctx->src_ptr + 4 < ctx->src_end);
+
+    XMI2MIDI_RETURN_AT_END(4, 0);
+
     b3 = *ctx->src_ptr++;
     b2 = *ctx->src_ptr++;
     b1 = *ctx->src_ptr++;
@@ -163,6 +180,9 @@ static uint32_t xmi2mid_read4le(struct xmi2mid_xmi_ctx *ctx)
 {
     uint8_t b0, b1, b2, b3;
     assert(ctx->src_ptr + 4 < ctx->src_end);
+
+    XMI2MIDI_RETURN_AT_END(4, 0);
+
     b3 = *ctx->src_ptr++;
     b2 = *ctx->src_ptr++;
     b1 = *ctx->src_ptr++;
@@ -173,12 +193,20 @@ static uint32_t xmi2mid_read4le(struct xmi2mid_xmi_ctx *ctx)
 static void xmi2mid_copy(struct xmi2mid_xmi_ctx *ctx, char *b, uint32_t len)
 {
     assert(ctx->src_ptr + len < ctx->src_end);
+
+    XMI2MIDI_CHOP_END(len);
+
     memcpy(b, ctx->src_ptr, len);
     ctx->src_ptr += len;
 }
 
+#undef XMI2MIDI_RETURN_AT_END
+#undef XMI2MIDI_CHOP_END
+
+
 #define DST_CHUNK 8192
-static void xmi2mid_resize_dst(struct xmi2mid_xmi_ctx *ctx) {
+static void xmi2mid_resize_dst(struct xmi2mid_xmi_ctx *ctx)
+{
     uint32_t pos = (uint32_t)(ctx->dst_ptr - ctx->dst);
 
     assert(ctx->dyn_out && ctx->dyn_out_cur);
