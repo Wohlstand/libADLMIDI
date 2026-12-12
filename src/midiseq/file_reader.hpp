@@ -253,7 +253,7 @@ public:
 
             if(maxSize >= __SIZEOF_POINTER__) /* Larger blocks better to be copied via memcpy */
             {
-                if(m_mp_tell + maxSize >= m_mp_size)
+                if((m_mp_tell + maxSize >= m_mp_size) || (maxSize > SIZE_MAX - m_mp_tell))
                     maxSize = m_mp_size - m_mp_tell;
 
                 std::memcpy(buf, reinterpret_cast<const uint8_t *>(m_mp) + m_mp_tell, maxSize);
