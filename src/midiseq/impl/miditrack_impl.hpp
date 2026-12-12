@@ -26,6 +26,7 @@
 #ifndef BW_MIDISEQ_MIDITRACK_IMPL_HPP
 #define BW_MIDISEQ_MIDITRACK_IMPL_HPP
 
+#include <assert.h>
 #include <cstring>
 
 #include "../midi_sequencer.hpp"
@@ -350,11 +351,14 @@ void BW_MidiSequencer::sortEvents(MidiTrackRow &row, MidiEventsList &eventsBank,
         for(i = 0; i < arr_size ; ++i)
         {
             const MidiEvent &e = arr[i];
+            size_t noteidx = (static_cast<size_t>(e.channel) << 7) | (e.data_loc[0] & 0x7F);
+
+            assert(noteidx < 0x1000);
 
             if(e.type == MidiEvent::T_NOTEON)
-                noteStates[(static_cast<size_t>(e.channel) << 7) | (e.data_loc[0] & 0x7F)] = true;
+                noteStates[noteidx] = true;
             else if(e.type == MidiEvent::T_NOTEOFF)
-                noteStates[(static_cast<size_t>(e.channel) << 7) | (e.data_loc[0] & 0x7F)] = false;
+                noteStates[noteidx] = false;
         }
     }
 }

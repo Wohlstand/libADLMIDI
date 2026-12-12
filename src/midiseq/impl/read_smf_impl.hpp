@@ -111,7 +111,7 @@ bool BW_MidiSequencer::smf_buildOneTrack(FileAndMemReader &fr,
     bool ok = false, trackChannelNeeded = false, trackChannelHas = false;
 
     //! Caches note on/off states.
-    bool noteStates[0x7FF]; // [ccc|cnnnnnnn] - c = channel, n = note
+    bool noteStates[0x1000]; // [ccc|cnnnnnnn] - c = channel, n = note
     /* This is required to carefully detect zero-length notes           *
      * and avoid a move of "note-off" event over "note-on" while sort.  *
      * Otherwise, after sort those notes will play infinite sound       */

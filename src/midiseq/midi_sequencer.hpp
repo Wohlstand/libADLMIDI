@@ -442,7 +442,9 @@ private:
     static int typePriority(const MidiEvent &evt);
     /**
      * @brief Sort events in this position
-     * @param noteStates Buffer of currently pressed/released note keys in the track
+     * @param row The MIDI track row
+     * @param eventsBank The events bank where events of the MIDI track stored
+     * @param noteStates Buffer of currently pressed/released note keys in the track, it MUST have the size of 0x1000
      */
     static void sortEvents(MidiTrackRow &row, MidiEventsList &eventsBank, bool *noteStates = NULL);
 
