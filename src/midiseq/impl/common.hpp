@@ -46,6 +46,10 @@
 #   endif
 #endif
 
+#ifndef UINT32_MAX
+#   define UINT32_MAX (4294967295UL)
+#endif
+
 /**
  * @brief Utility function to read Big-Endian integer from raw binary data
  * @param buffer Pointer to raw binary buffer

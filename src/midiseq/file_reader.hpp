@@ -32,6 +32,7 @@
 #include <stddef.h> // size_t and friends
 #include <cstdlib>  // std::malloc
 #include <cstring>  // std::strlen, std::memcpy
+#include <stdint.h> // SIZE_MAX
 #ifdef _WIN32
 #define NOMINMAX 1
 #include <windows.h>    // MultiByteToWideChar
@@ -44,12 +45,32 @@
 #       else
 #           define __SIZEOF_POINTER__ 4
 #       endif
+#   elif defined(BW_POINTER_SIZE)
+#       define __SIZEOF_POINTER__ BW_POINTER_SIZE
 #   else
 #       warning UNKNOWN SIZE OF POINTER! The value 4 is set as a workaround
 #       define __SIZEOF_POINTER__ 4
 #   endif
 #endif
 
+#ifndef SIZE_MAX
+#   if defined(_WIN32)
+#       if defined(_WIN64)
+#           define SIZE_MAX 18446744073709551615UL
+#       else
+#           define SIZE_MAX 4294967295U
+#       endif
+#   elif defined(BW_POINTER_SIZE)
+#       if BW_POINTER_SIZE == 8
+#           define SIZE_MAX 18446744073709551615UL
+#       else
+#           define SIZE_MAX 4294967295U
+#       endif
+#   else
+#       warning UNKNOWN SIZE OF SIZE_MAX! The value 4 is set as a workaround
+#       define SIZE_MAX 4294967295UL
+#   endif
+#endif
 
 
 /**
