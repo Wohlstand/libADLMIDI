@@ -82,6 +82,7 @@ void BW_MidiSequencer::Position::tracks_init_one(TrackInfo &t)
     t.state.reserve_wheel[0] = 0xFF;
     t.state.reserve_wheel[1] = 0xFF;
     t.state.reserve_channel_att = 0xFF;
+    t.pos = NULL;
 }
 
 BW_MidiSequencer::Position::Position():
