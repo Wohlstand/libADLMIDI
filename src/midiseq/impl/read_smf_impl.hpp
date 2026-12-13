@@ -277,7 +277,7 @@ BW_MidiSequencer::MidiEvent BW_MidiSequencer::smf_parseEvent(FileAndMemReader &f
     if(byte == MidiEvent::T_SYSEX || byte == MidiEvent::T_SYSEX2) // Parse SysEx
     {
         uint64_t length = readVarLenEx(fr, end, ok);
-        if(!ok || (fr.tell() + length > end))
+        if(!ok || (fr.tell() + length > end) || (length > UINT64_MAX - fr.tell())) // Integer overflow is checked to prevent it bypass the check
         {
             m_parsingErrorsString.append("parseEvent: Can't read SysEx event - Unexpected end of track data.\n");
             evt.isValid = 0;
