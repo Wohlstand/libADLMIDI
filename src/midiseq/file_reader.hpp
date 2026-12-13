@@ -53,29 +53,6 @@
 #   endif
 #endif
 
-#ifndef SIZE_MAX
-#   if defined(_WIN32)
-#       if defined(_WIN64)
-#           define SIZE_MAX 18446744073709551615UL
-#       else
-#           define SIZE_MAX 4294967295U
-#       endif
-#   elif defined(BW_POINTER_SIZE)
-#       if BW_POINTER_SIZE == 8
-#           define SIZE_MAX 18446744073709551615UL
-#       else
-#           define SIZE_MAX 4294967295U
-#       endif
-#   else
-#       warning UNKNOWN SIZE OF SIZE_MAX! The casted value (size_t)-1 is set as a workaround
-#       define SIZE_MAX static_cast<size_t>(-1)
-#   endif
-#endif
-
-#ifndef UINT64_MAX
-#   define UINT64_MAX static_cast<uint64_t>(-1)
-#endif
-
 
 /**
  * @brief A little class gives able to read filedata from disk and also from a memory segment
@@ -278,11 +255,23 @@ public:
 
             if(maxSize >= __SIZEOF_POINTER__) /* Larger blocks better to be copied via memcpy */
             {
-                if((m_mp_tell + maxSize >= m_mp_size) || (maxSize > SIZE_MAX - m_mp_tell))
-                    maxSize = m_mp_size - m_mp_tell;
+                if((m_mp_tell > m_mp_size) || (maxSize > m_mp_size - m_mp_tell))
+                {
+                    if(m_mp_tell < m_mp_size)
+                        maxSize = m_mp_size - m_mp_tell;
+                    else
+                    {
+                        maxSize = 0;
+                        m_mp_tell = m_mp_size;
+                    }
+                }
 
-                std::memcpy(buf, reinterpret_cast<const uint8_t *>(m_mp) + m_mp_tell, maxSize);
-                m_mp_tell += maxSize;
+                if(maxSize > 0)
+                {
+                    std::memcpy(buf, reinterpret_cast<const uint8_t *>(m_mp) + m_mp_tell, maxSize);
+                    m_mp_tell += maxSize;
+                }
+
                 pos = maxSize;
             }
             else

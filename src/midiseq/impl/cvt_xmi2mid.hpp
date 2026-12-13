@@ -139,7 +139,7 @@ static uint32_t xmi2mid_ExtractTracksFromXmi(struct xmi2mid_xmi_ctx *ctx);
  */
 static inline bool xmi2mid_check_bounds(struct xmi2mid_xmi_ctx *ctx, size_t len)
 {
-    if(ctx->src_ptr + len > ctx->src_end)
+    if(ctx->src_ptr > ctx->src_end || len > (size_t)(ctx->src_end - ctx->src_ptr))
     {
         ctx->src_ptr = ctx->src_end;
         return true;
@@ -207,11 +207,22 @@ static void xmi2mid_copy(struct xmi2mid_xmi_ctx *ctx, char *b, uint32_t len)
 {
     // assert(ctx->src_ptr + len < ctx->src_end);
 
-    if(ctx->src_ptr + len > ctx->src_end)
-        len = ctx->src_end - ctx->src_ptr;
+    if(ctx->src_ptr > ctx->src_end || len > (uint32_t)(ctx->src_end - ctx->src_ptr))
+    {
+        if(ctx->src_ptr < ctx->src_end)
+            len = ctx->src_end - ctx->src_ptr;
+        else
+        {
+            len = 0;
+            ctx->src_ptr = ctx->src_end;
+        }
+    }
 
-    memcpy(b, ctx->src_ptr, len);
-    ctx->src_ptr += len;
+    if(len > 0)
+    {
+        memcpy(b, ctx->src_ptr, len);
+        ctx->src_ptr += len;
+    }
 }
 
 
