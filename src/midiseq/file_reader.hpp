@@ -67,9 +67,13 @@
 #           define SIZE_MAX 4294967295U
 #       endif
 #   else
-#       warning UNKNOWN SIZE OF SIZE_MAX! The value 4 is set as a workaround
-#       define SIZE_MAX 4294967295UL
+#       warning UNKNOWN SIZE OF SIZE_MAX! The casted value (size_t)-1 is set as a workaround
+#       define SIZE_MAX static_cast<size_t>(-1)
 #   endif
+#endif
+
+#ifndef UINT64_MAX
+#   define UINT64_MAX static_cast<uint64_t>(-1)
 #endif
 
 
