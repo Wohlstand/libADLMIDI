@@ -664,7 +664,7 @@ Bits INLINE Operator::GetSample( Bits modulation ) {
 	}
 }
 
-Operator::Operator() {
+void Operator::initOperator() {
 	chanData = 0;
 	freqMul = 0;
 	waveIndex = 0;
@@ -690,7 +690,7 @@ Operator::Operator() {
 	Channel
 */
 
-Channel::Channel() {
+void Channel::initChannel() {
 	old[0] = old[1] = 0;
 	chanData = 0;
 	regB0 = 0;
@@ -700,6 +700,10 @@ Channel::Channel() {
 	feedback = 31;
 	fourMask = 0;
 	synthHandler = &Channel::BlockTemplate< sm2FM >;
+
+	for (size_t i = 0; i < 2; ++i) {
+		op[i].initOperator();
+	}
 }
 
 void Channel::SetChanData( const Chip* chip, Bit32u data ) {
@@ -1046,12 +1050,16 @@ Channel* Channel::BlockTemplate( Chip* chip, Bit32u samples, Bit32s* output ) {
 	Chip
 */
 
-Chip::Chip() {
+void Chip::chipInit() {
 	reg08 = 0;
 	reg04 = 0;
 	regBD = 0;
 	reg104 = 0;
 	opl3Active = 0;
+
+	for (size_t i = 0; i < 18; ++i) {
+		chan[i].initChannel();
+	}
 }
 
 INLINE Bit32u Chip::ForwardNoise() {
@@ -1731,6 +1739,11 @@ void Handler::GenerateArrMix(Bit16s *out, Bitu *samples)
 void Handler::Init( Bitu rate ) {
 	InitTables();
 	chip.Setup( static_cast<Bit32u>(rate) );
+}
+
+Handler::Handler()
+{
+	chip.chipInit();
 }
 
 void Handler::WritePan( Bit32u reg, Bit8u val )

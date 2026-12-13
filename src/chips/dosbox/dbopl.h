@@ -172,7 +172,7 @@ public:
 	Bits GetSample( Bits modulation );
 	Bits GetWave( Bitu index, Bitu vol );
 public:
-	Operator();
+	void initOperator();
 };
 
 struct Channel {
@@ -213,7 +213,7 @@ struct Channel {
 	//Generate blocks of data in specific modes
 	template<SynthMode mode>
 	Channel* BlockTemplate( Chip* chip, Bit32u samples, Bit32s* output );
-	Channel();
+	void initChannel();
 };
 
 struct Chip {
@@ -271,10 +271,11 @@ struct Chip {
 	void Generate( Bit32u samples );
 	void Setup( Bit32u r );
 
-	Chip();
+	void chipInit();
 };
 
 struct Handler {
+	Handler();
 	DBOPL::Chip chip;
 	void WritePan( Bit32u port, Bit8u val );
 	Bit32u WriteAddr( Bit32u port, Bit8u val );
