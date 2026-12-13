@@ -284,7 +284,9 @@ static void xmi2mid_seekdst(struct xmi2mid_xmi_ctx *ctx, uint32_t pos) {
 
 static void xmi2mid_skipsrc(struct xmi2mid_xmi_ctx *ctx, int32_t pos)
 {
-    if (ctx->src_ptr > ctx->src_end || pos > ctx->src_end - ctx->src_ptr || ctx->src_ptr - pos < ctx->src)
+    if ((ctx->src_ptr > ctx->src_end) ||
+        (pos >= 0 && pos > ctx->src_end - ctx->src_ptr) ||
+        (pos < 0 && -pos > ctx->src_ptr - ctx->src))
         ctx->src_ptr = ctx->src_end;
     else
         ctx->src_ptr += pos;
