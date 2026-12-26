@@ -43,7 +43,7 @@
 bool BW_MidiSequencer::parseCMF(FileAndMemReader &fr)
 {
     const size_t headerSize = 14;
-    char headerBuf[headerSize] = "";
+    uint8_t headerBuf[headerSize] = "";
     size_t fsize = 0, ver_maj, ver_min, deltaTicks = 192, totalGotten = 0,
            trackPos, trackLength, tempoNew;
     size_t ins_start, mus_start, ticks, ins_count;
