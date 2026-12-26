@@ -38,6 +38,13 @@ void BW_MidiSequencer::tempo_optimize(Tempo_t *tempo)
         return;
     }
 
+    if(!tempo->denom) // Zero denominator is fatal
+    {
+        tempo->nom = 0;
+        tempo->denom = 1;
+        return;
+    }
+
     if(tempo->nom < tempo->denom)
     {
         n1 = tempo->nom;

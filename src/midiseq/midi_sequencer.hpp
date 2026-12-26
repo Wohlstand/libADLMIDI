@@ -904,7 +904,7 @@ private:
      * @param tempo Tempo fraction value
      * @return Double value converted from the fraction
      */
-    static inline double tempo_get(Tempo_t *tempo) { return tempo->nom / (double)tempo->denom; }
+    static inline double tempo_get(Tempo_t *tempo) { return tempo->denom != 0 ? tempo->nom / (double)tempo->denom : 0; }
 
     /**
      * @brief Multiple tempo fraction by integer
