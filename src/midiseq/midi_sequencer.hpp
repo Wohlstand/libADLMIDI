@@ -260,6 +260,8 @@ private:
             ST_DEVICESWITCH = 0x09,//size == len <CUSTOM>, dataBank
             //! MIDI Channel prefix
             ST_MIDICHPREFIX = 0x20,//size == 1
+            //! MIDI Port prefix
+            ST_MIDIPORTPREFIX = 0x21,//size == 1
 
             //! End of Track event
             ST_ENDTRACK     = 0x2F,//size == 0

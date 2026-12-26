@@ -319,6 +319,7 @@ BW_MidiSequencer::MidiEvent BW_MidiSequencer::smf_parseEvent(FileAndMemReader &f
         {
         case MidiEvent::ST_SEQNUMBER:
         case MidiEvent::ST_MIDICHPREFIX:
+        case MidiEvent::ST_MIDIPORTPREFIX:
         case MidiEvent::ST_TEMPOCHANGE:
         case MidiEvent::ST_SMPTEOFFSET:
         case MidiEvent::ST_TIMESIGNATURE:
@@ -337,6 +338,9 @@ BW_MidiSequencer::MidiEvent BW_MidiSequencer::smf_parseEvent(FileAndMemReader &f
                 evt.isValid = 0;
                 return evt;
             }
+
+            if(evt.subtype == MidiEvent::ST_MIDIPORTPREFIX)
+                evt.data_loc[2] = 0; // Null-terminate byte
 
 #if 0 /* Print all tempo events */
             if(evt.subtype == MidiEvent::ST_TEMPOCHANGE && hooks.onDebugMessage)

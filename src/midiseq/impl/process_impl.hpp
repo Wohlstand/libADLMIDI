@@ -132,6 +132,17 @@ void BW_MidiSequencer::handleEvent(size_t track, const BW_MidiSequencer::MidiEve
                 m_interface->rt_deviceSwitch(m_interface->rtUserData, track, data, length);
             return;
 
+        case MidiEvent::ST_MIDIPORTPREFIX:
+            length = evt.data_loc_size;
+            data = reinterpret_cast<const char *>(evt.data_loc);
+
+            if(m_interface->onDebugMessage)
+                m_interface->onDebugMessage(m_interface->onDebugMessage_userData, "Switching another device by Port Prefix: %u", data[0]);
+
+            if(m_interface->rt_deviceSwitch)
+                m_interface->rt_deviceSwitch(m_interface->rtUserData, track, data, length);
+            return;
+
         case MidiEvent::ST_MARKER:
         case MidiEvent::ST_TEXT:
         case MidiEvent::ST_LYRICS:

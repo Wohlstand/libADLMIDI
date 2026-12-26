@@ -206,6 +206,7 @@ To build that example you will need to have installed SDL2 library.
  * Fixed various crashes when opening certain invalid XMI, MUS, GMF, and RMI files.
  * Fixed a dead stuck caused by negative length values at XMI files.
  * Added `adl_setPostSongDelay()` and `adl_getPostSongDelay()` public API that allows to change the delay of silence at the tail of music.
+ * Allowed the device switch handling through the MIDI Port Prefix.
 
 ## 1.6.2.1 2026-08-30
  * Fixed misses of register writes problem at the LLE-OPL3 emulator (#318).
