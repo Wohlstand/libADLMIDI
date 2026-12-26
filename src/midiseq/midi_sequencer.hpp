@@ -811,7 +811,7 @@ private:
     //! Don't process loop: trigger hooks only if they are set
     bool    m_loopHooksOnly;
 
-    //! Full song length in seconds only counding real
+    //! Full song length in seconds only counting real events without post-song silence tail delay
     double m_fullSongTimeLengthReal;
     //! Delay after song playd before rejecting the output stream requests
     double m_postSongWaitDelay;
