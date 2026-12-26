@@ -251,7 +251,7 @@ bool BW_MidiSequencer::debugDumpContents(FILE *out)
         return false;
     }
 
-    str2time(m_fullSongTimeLength, timeBuff, 100);
+    str2time(m_fullSongTimeLengthReal, timeBuff, 100);
 
     fprintf(out, "- Total tracks: %u\r\n", (unsigned)m_tracksCount);
     fprintf(out, "- Full duration of song: %s\r\n", timeBuff);

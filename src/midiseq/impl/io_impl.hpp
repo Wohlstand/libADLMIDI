@@ -184,24 +184,39 @@ double BW_MidiSequencer::seek(double seconds, const double granularity)
     return m_currentPosition.wait;
 }
 
-double BW_MidiSequencer::tell()
+double BW_MidiSequencer::tell() const
 {
     return m_currentPosition.absTimePosition;
 }
 
-double BW_MidiSequencer::timeLength()
+double BW_MidiSequencer::timeLength() const
 {
     return m_fullSongTimeLength;
 }
 
-double BW_MidiSequencer::getLoopStart()
+double BW_MidiSequencer::timeLengthReal() const
+{
+    return m_fullSongTimeLengthReal;
+}
+
+double BW_MidiSequencer::getLoopStart() const
 {
     return m_loopStartTime;
 }
 
-double BW_MidiSequencer::getLoopEnd()
+double BW_MidiSequencer::getLoopEnd() const
 {
     return m_loopEndTime;
+}
+
+void BW_MidiSequencer::setPostSongWaitDelay(double delay)
+{
+    m_postSongWaitDelay = delay;
+}
+
+double BW_MidiSequencer::getPostSongWaitDelay() const
+{
+    return m_postSongWaitDelay;
 }
 
 void BW_MidiSequencer::rewind()

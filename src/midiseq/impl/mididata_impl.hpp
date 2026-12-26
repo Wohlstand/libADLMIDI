@@ -52,6 +52,7 @@ void BW_MidiSequencer::buildSmfSetupReset(size_t trackCount)
     m_stateRestoreSetup = TRACK_RESTORE_DEFAULT;
     m_tracksCount = trackCount;
     m_fullSongTimeLength = 0.0;
+    m_fullSongTimeLengthReal = 0.0;
     m_loopStartTime = -1.0;
     m_loopEndTime = -1.0;
     m_loopFormat = Loop_Default;
@@ -271,10 +272,10 @@ void BW_MidiSequencer::buildTimeLine(const TemposList &tempos,
         }
 
         if(time > m_fullSongTimeLength)
-            m_fullSongTimeLength = time;
+            m_fullSongTimeLengthReal = time;
     }
 
-    m_fullSongTimeLength += m_postSongWaitDelay;
+    m_fullSongTimeLength = m_fullSongTimeLengthReal + m_postSongWaitDelay;
     // Set begin of the music
     m_currentPosition = m_trackBeginPosition;
     // Initial loop position will begin at begin of track until passing of the loop point

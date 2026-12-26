@@ -1106,6 +1106,21 @@ ADLMIDI_EXPORT double adl_totalTimeLength(struct ADL_MIDIPlayer *device)
 #endif
 }
 
+ADLMIDI_EXPORT double adl_totalTimeLengthReal(struct ADL_MIDIPlayer *device)
+{
+#ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER
+    if(!device)
+        return -1.0;
+
+    MidiPlayer *play = GET_MIDI_PLAYER(device);
+    assert(play);
+    return play->m_sequencer->timeLengthReal();
+#else
+    ADL_UNUSED(device);
+    return -1.0;
+#endif
+}
+
 ADLMIDI_EXPORT double adl_loopStartTime(struct ADL_MIDIPlayer *device)
 {
 #ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER
@@ -1183,6 +1198,41 @@ ADLMIDI_EXPORT void adl_positionRewind(struct ADL_MIDIPlayer *device)
     play->m_sequencer->rewind();
 #else
     ADL_UNUSED(device);
+#endif
+}
+
+
+ADLMIDI_EXPORT void adl_setPostSongDelay(struct ADL_MIDIPlayer *device, double delay)
+{
+#ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER
+    if(!device)
+        return;
+
+    MidiPlayer *play = GET_MIDI_PLAYER(device);
+    assert(play);
+
+    if(delay < 0.0) // Allow only positive values!
+        delay = 0.0;
+
+    play->m_sequencer->setPostSongWaitDelay(delay);
+#else
+    ADL_UNUSED(device);
+    ADL_UNUSED(delay);
+#endif
+}
+
+ADLMIDI_EXPORT double adl_getPostSongDelay(struct ADL_MIDIPlayer *device)
+{
+#ifndef ADLMIDI_DISABLE_MIDI_SEQUENCER
+    if(!device)
+        return -1.0;
+
+    MidiPlayer *play = GET_MIDI_PLAYER(device);
+    assert(play);
+    return play->m_sequencer->getPostSongWaitDelay();
+#else
+    ADL_UNUSED(device);
+    return -1.0;
 #endif
 }
 

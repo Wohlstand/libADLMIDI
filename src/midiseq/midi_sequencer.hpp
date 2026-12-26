@@ -811,10 +811,12 @@ private:
     //! Don't process loop: trigger hooks only if they are set
     bool    m_loopHooksOnly;
 
-    //! Full song length in seconds
-    double m_fullSongTimeLength;
+    //! Full song length in seconds only counding real
+    double m_fullSongTimeLengthReal;
     //! Delay after song playd before rejecting the output stream requests
     double m_postSongWaitDelay;
+    //! Full song length in seconds including post-song delay
+    double m_fullSongTimeLength;
 
     //! Global loop start time
     double m_loopStartTime;
@@ -1451,6 +1453,22 @@ public:
     void setLoopHooksOnly(bool enabled);
 
     /**
+     * @brief Sets the extra delay played after the last event at the end of the song.
+     * @param delay Duration in seconds
+     *
+     * Changing of this value will also change the reported song duration.
+     *
+     * NOTE: Set it BEFORE loading any music file, otherwise the old value will remain.
+     */
+    void setPostSongWaitDelay(double delay);
+
+    /**
+     * @brief Get the current post-song delay value.
+     * @return Delay in seconds
+     */
+    double getPostSongWaitDelay() const;
+
+    /**
      * @brief Get music title
      * @return music title string
      */
@@ -1545,25 +1563,31 @@ public:
      * @brief Gives current time position in seconds
      * @return Current time position in seconds
      */
-    double  tell();
+    double  tell() const;
 
     /**
-     * @brief Gives time length of current song in seconds
+     * @brief Gives time length of current song in seconds including post-song delay
      * @return Time length of current song in seconds
      */
-    double  timeLength();
+    double  timeLength() const;
+
+    /**
+     * @brief Gives real time length of current song in seconds counding only in-song data
+     * @return Time length of current song in seconds
+     */
+    double  timeLengthReal() const;
 
     /**
      * @brief Gives loop start time position in seconds
      * @return Loop start time position in seconds or -1 if song has no loop points
      */
-    double  getLoopStart();
+    double  getLoopStart() const;
 
     /**
      * @brief Gives loop end time position in seconds
      * @return Loop end time position in seconds or -1 if song has no loop points
      */
-    double  getLoopEnd();
+    double  getLoopEnd() const;
 
     /**
      * @brief Return to begin of current song

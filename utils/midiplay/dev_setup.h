@@ -57,6 +57,8 @@ struct Args
 
     unsigned int    sampleRate;
 
+    double  postSongDelay;
+
 #if !defined(ADLMIDI_ENABLE_HW_DOS)
     //const unsigned MaxSamplesAtTime = 512; // 512=dbopl limitation
     // How long is SDL buffer, in seconds?

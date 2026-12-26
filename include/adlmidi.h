@@ -1004,7 +1004,7 @@ extern ADLMIDI_DECLSPEC int adl_getSongsCount(struct ADL_MIDIPlayer *device);
 extern ADLMIDI_DECLSPEC void adl_reset(struct ADL_MIDIPlayer *device);
 
 /**
- * @brief Get total time length of current song
+ * @brief Get total time length of current song including post-song delay
  *
  * Available when library is built with built-in MIDI Sequencer support.
  *
@@ -1012,6 +1012,16 @@ extern ADLMIDI_DECLSPEC void adl_reset(struct ADL_MIDIPlayer *device);
  * @return Total song length in seconds
  */
 extern ADLMIDI_DECLSPEC double adl_totalTimeLength(struct ADL_MIDIPlayer *device);
+
+/**
+ * @brief Get real total time length of current song, without post-song delay
+ *
+ * Available when library is built with built-in MIDI Sequencer support.
+ *
+ * @param device Instance of the library
+ * @return Total song length in seconds
+ */
+extern ADLMIDI_DECLSPEC double adl_totalTimeLengthReal(struct ADL_MIDIPlayer *device);
 
 /**
  * @brief Get loop start time if presented.
@@ -1061,6 +1071,35 @@ extern ADLMIDI_DECLSPEC void adl_positionSeek(struct ADL_MIDIPlayer *device, dou
  * @param device Instance of the library
  */
 extern ADLMIDI_DECLSPEC void adl_positionRewind(struct ADL_MIDIPlayer *device);
+
+/**
+ * @brief Assign the post-song delay time: a silence to play after the last event in the song
+ *
+ * The purpose of this delay is to allow all releasing notes to finish their playing instead of
+ * the muting sound immediately. Default post-song delay is one second (1.0).
+ *
+ * NOTE: It takes in action for the next loaded music file, otherwise the old value will be used.
+ *
+ * Available when library is built with built-in MIDI Sequencer support.
+ *
+ * @param device Instance of the library
+ * @param delay Duration of the tail silence in seconds
+ */
+extern ADLMIDI_DECLSPEC void adl_setPostSongDelay(struct ADL_MIDIPlayer *device, double delay);
+
+/**
+ * @brief Get the current post-song delay time: a silence to play after the last event in the song
+ *
+ * The purpose of this delay is to allow all releasing notes to finish their playing instead of
+ * the muting sound immediately. Default post-song delay is one second (1.0).
+ *
+ * Available when library is built with built-in MIDI Sequencer support.
+ *
+ * @param device Instance of the library
+ * @return Duration of the tail silence in seconds or -1.0 if any error occurs
+ */
+extern ADLMIDI_DECLSPEC double adl_getPostSongDelay(struct ADL_MIDIPlayer *device);
+
 
 /**
  * @brief Set tempo multiplier

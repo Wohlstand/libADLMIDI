@@ -439,6 +439,9 @@ int main(int argc, char **argv)
 #   endif
 #endif
 
+    // Assign the post-song delay value
+    adl_setPostSongDelay(myDevice, s_devSetup.postSongDelay);
+
     //Open MIDI file to play
     if(adl_openFile(myDevice, s_devSetup.musPath.c_str()) != 0)
     {

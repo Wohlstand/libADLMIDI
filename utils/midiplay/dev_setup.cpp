@@ -114,6 +114,7 @@ Args::Args() :
     , modeEMIDI(0)
 
     , sampleRate(44100)
+    , postSongDelay(1.0)
 
 // #if !defined(ADLMIDI_ENABLE_HW_DOS) && !defined(OUTPUT_WAVE_ONLY)
 //         , AudioBufferLength(0.08)
@@ -204,6 +205,7 @@ int Args::parseArgs(int argc, char **argv_arr, bool *quit)
             //------------------------------------------------------------------------------|
             " -mb   Run the test of multibank over embedded. 62, 14, 68, and 74'th banks\n"
             "       will be combined into one\n"
+            " --tail <delay> Set the post-song decimal delay in seconds (default 1.0 sec.)\n"
             " --solo <track>             Selects a solo track to play\n"
             " --only <track1,...,trackN> Selects a subset of tracks to play\n"
             " --song <song ID 0...N-1>   Selects a song to play (if XMI)\n"
@@ -544,6 +546,22 @@ int Args::parseArgs(int argc, char **argv_arr, bool *quit)
             }
 
             chanAlloc = std::strtol(argv[3], NULL, 10);
+            had_option = true;
+        }
+        else if(!std::strcmp("--tail", argv[2]))
+        {
+            if(argc <= 3)
+            {
+                printError("The option --tail requires an argument!\n");
+                *quit = true;
+                return 1;
+            }
+
+            postSongDelay = std::strtod(argv[3], NULL);
+
+            if(postSongDelay < 0.0) // Allow only positive values!
+                postSongDelay = 0.0;
+
             had_option = true;
         }
         else if(!std::strcmp("--solo", argv[2]))
