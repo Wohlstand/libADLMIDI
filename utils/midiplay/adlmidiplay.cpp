@@ -248,6 +248,30 @@ int main(int argc, char **argv)
         adl_switchDOSHW(s_devSetup.setChipType, s_devSetup.setHwAddress);
 #endif
 
+#if !defined(ADLMIDI_ENABLE_HW_DOS) && !defined(OUTPUT_WAVE_ONLY)
+    if(
+        !s_devSetup.recordWave
+#   if defined(ADLMIDI_ENABLE_HW_SERIAL)
+        && !s_devSetup.hwSerial
+#   endif
+    )
+    {
+        AudioOutputSpec audio_obtained;
+        int audio_ret = audioPlaybackInit(s_devSetup.spec, audio_obtained);
+
+        if(audio_ret < 0)
+        {
+            printError("Failed to open Audio device!\n");
+            return 1;
+        }
+
+        if(audio_obtained.freq != s_devSetup.sampleRate)
+            s_devSetup.sampleRate = audio_obtained.freq;
+
+        std::memcpy(&s_devSetup.spec, &audio_obtained, sizeof(AudioOutputSpec));
+    }
+#endif
+
     //Initialize libADLMIDI and create the instance (you can initialize multiple of them!)
     myDevice = adl_init(s_devSetup.sampleRate);
     if(myDevice == NULL)
@@ -315,6 +339,18 @@ int main(int argc, char **argv)
         s_fprintf(stdout, " - %s Emulator in use\n", adl_chipEmulatorName(myDevice));
 #else
     s_fprintf(stdout, " - %s Emulator in use\n", adl_chipEmulatorName(myDevice));
+#endif
+
+#ifndef ADLMIDI_ENABLE_HW_DOS
+#   if defined(ADLMIDI_ENABLE_HW_SERIAL) && !defined(OUTPUT_WAVE_ONLY)
+    if(!s_devSetup.hwSerial)
+#endif
+    {
+        s_fprintf(stdout, " - Requested Audio output: %d Hz, %s, %d Chn.\n",
+                  s_devSetup.sampleRate,
+                  audio_format_to_str(s_devSetup.spec.format, s_devSetup.spec.is_msb),
+                  s_devSetup.spec.channels);
+    }
 #endif
 
     if(s_devSetup.setBankNo >= 0)
@@ -459,7 +495,7 @@ int main(int argc, char **argv)
     s_fprintf(stdout, " - Channel allocation mode: %s\n", chanalloc_to_str(adl_getChannelAllocMode(myDevice)));
 
 #ifndef ADLMIDI_ENABLE_HW_DOS
-#   ifdef ADLMIDI_ENABLE_HW_SERIAL
+#   if defined(ADLMIDI_ENABLE_HW_SERIAL) && !defined(OUTPUT_WAVE_ONLY)
     if(!s_devSetup.hwSerial)
 #   endif
     {

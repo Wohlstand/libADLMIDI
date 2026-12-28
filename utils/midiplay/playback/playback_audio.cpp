@@ -124,14 +124,11 @@ static void s_audioPlaybackCallback(void *p_data, uint8_t *stream, int len)
     audio_unlock();
 }
 
+static AudioPlaybackData audioData;
 
-int runAudioLoop(ADL_MIDIPlayer *myDevice, AudioOutputSpec &spec)
+int audioPlaybackInit(AudioOutputSpec &spec, AudioOutputSpec &obtained)
 {
-    AudioOutputSpec obtained;
-    AudioPlaybackData audioData;
-    audioData.dev = myDevice;
-    audioData.bufferDone = false;
-    audioData.isMono = false;
+    std::memset(&audioData, 0, sizeof(AudioPlaybackData));
 
     // Set up Audio Output
     if(audio_init(&spec, &obtained, s_audioPlaybackCallback, &audioData) < 0)
@@ -148,7 +145,22 @@ int runAudioLoop(ADL_MIDIPlayer *myDevice, AudioOutputSpec &spec)
                   audio_format_to_str(obtained.format, obtained.is_msb), obtained.samples, obtained.freq, obtained.channels);
     }
 
-    fillAudioFormat(obtained);
+    return 0;
+}
+
+void audioPlaybackClose()
+{
+    audio_stop();
+    audio_close();
+}
+
+int runAudioLoop(ADL_MIDIPlayer *myDevice, const AudioOutputSpec &spec)
+{
+    audioData.dev = myDevice;
+    audioData.bufferDone = false;
+    audioData.isMono = false;
+
+    fillAudioFormat(spec);
 
 #if defined(ENABLE_TERMINAL_HOTKEYS)
     int bankId = 59;
@@ -182,8 +194,8 @@ int runAudioLoop(ADL_MIDIPlayer *myDevice, AudioOutputSpec &spec)
     scrollok(stdscr, TRUE);
 #endif
 
-    audioData.isMono = obtained.channels == 1;
-    g_audioBuffer.resize(obtained.samples * g_audioFormat.containerSize * 2);
+    audioData.isMono = spec.channels == 1;
+    g_audioBuffer.resize(spec.samples * g_audioFormat.containerSize * 2);
 
     audio_start();
 
@@ -324,8 +336,7 @@ int runAudioLoop(ADL_MIDIPlayer *myDevice, AudioOutputSpec &spec)
 
     s_timeCounter.clearLine();
 
-    audio_stop();
-    audio_close();
+    audioPlaybackClose();
 
     return 0;
 }

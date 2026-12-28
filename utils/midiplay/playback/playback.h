@@ -51,7 +51,9 @@ size_t stereoToMono(uint8_t *buffer, size_t bufferSize);
 
 
 #if !defined(OUTPUT_WAVE_ONLY) && !defined(ADLMIDI_ENABLE_HW_DOS)
-int runAudioLoop(ADL_MIDIPlayer *myDevice, AudioOutputSpec &spec);
+int audioPlaybackInit(AudioOutputSpec &spec, AudioOutputSpec &obtained);
+void audioPlaybackClose();
+int runAudioLoop(ADL_MIDIPlayer *myDevice, const AudioOutputSpec &spec);
 #endif
 
 #if !defined(ADLMIDI_ENABLE_HW_DOS)
