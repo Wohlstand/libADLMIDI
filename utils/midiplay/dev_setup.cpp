@@ -221,6 +221,8 @@ int Args::parseArgs(int argc, char **argv_arr, bool *quit)
             " -u16  Try to output as 16bit unsigned PCM.\n"
             " -s32  Try to output as 32bit signed PCM.\n"
             " -f32  Try to output as 32bit float samples.\n"
+            " --rate <value> Set the output sample rate\n"
+            " --rate-native Set the chip native output rate\n"
 #   ifndef ADLMIDI_DISABLE_NUKED_EMULATOR
             " --emu-nuked  Uses Nuked OPL3 v 1.8 emulator\n"
             " --emu-nuked7 Uses Nuked OPL3 Fast emulator\n"
@@ -357,6 +359,20 @@ int Args::parseArgs(int argc, char **argv_arr, bool *quit)
             spec.format = ADLMIDI_SampleType_S32;
         else if(!std::strcmp("-f32", argv[2]))
             spec.format = ADLMIDI_SampleType_F32;
+        else if(!std::strcmp("--rate", argv[2]))
+        {
+            if(argc <= 3)
+            {
+                printError("The option --rate requires an argument!\n");
+                *quit = true;
+                return 1;
+            }
+            had_option = true;
+            sampleRate = std::strtol(argv[3], NULL, 10);
+            spec.freq = sampleRate;
+        }
+        else if(!std::strcmp("--rate-native", argv[2]))
+            spec.freq = sampleRate = 49716;
 #endif
 
         else if(!std::strcmp("-t", argv[2]))
