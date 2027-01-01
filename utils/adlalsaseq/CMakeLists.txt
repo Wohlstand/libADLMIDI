@@ -1,9 +1,3 @@
-cmake_minimum_required (VERSION 3.2)
-
-if(NOT UNIX)
-    message(FATAL_ERROR "ALSASeq: This component is for UNIX and UNIX-like platforms only")
-endif()
-
 add_executable(adlalsaseq adlalsaseq.c)
 
 target_link_libraries(adlalsaseq PRIVATE ADLMIDI)
